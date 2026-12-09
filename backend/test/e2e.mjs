@@ -1,6 +1,7 @@
 // 소프트웨어 패스키 인증기로 실제 서버 API를 검증하는 테스트(브라우저 PRF 경로는 포함하지 않는다).
 // 사용: BASE=https://<공개 주소> SETUP_CODE=... DATABASE_URL=... node test/e2e.mjs
-// 주의: 테스트 계정(owner, tester)에 패스키를 등록하므로, 끝나면 DATABASE_URL로 모든 테이블을 비운다(배포 전 빈 DB에서만 실행).
+// 주의: 최초 등록에 SETUP_CODE 환경변수가 필요하다(지금 Vercel에서는 삭제되어 이 테스트는 등록 단계에서 실패한다).
+//       테스트 계정(owner, tester)에 패스키를 등록하므로, 끝나면 DATABASE_URL로 모든 테이블을 비운다(배포 전 빈 DB에서만 실행).
 import { createHash, generateKeyPairSync, sign, randomBytes } from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
 
