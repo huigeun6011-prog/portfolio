@@ -133,17 +133,6 @@ async function addNote(title, body) {
   await api('vault', { method: 'POST', body: w });
 }
 
-async function registerFirst() {
-  const userId = $('user').value, setupCode = $('setup-code').value, name = $('first-name').value;
-  say('패스키를 만드는 중…');
-  const optionsJSON = await api('reg-options', { method: 'POST', body: { user: userId, setupCode, name } });
-  optionsJSON.extensions = { prf: {} };
-  const response = await startRegistration({ optionsJSON });
-  await api('reg-verify', { method: 'POST', body: { user: userId, setupCode, name, response } });
-  $('setup-code').value = '';
-  say('패스키를 등록했습니다. 이제 "패스키로 로그인"을 눌러 주세요.', 'ok');
-}
-
 async function addPasskey() {
   const name = $('new-name').value;
   const optionsJSON = await api('reg-options', { method: 'POST', body: { name } });
@@ -176,7 +165,7 @@ const ERR = {
   not_enrolled: '이 패스키에는 아직 Vault Key가 연결되지 않았습니다. 기존 패스키로 로그인해 "패스키 추가"를 하세요.',
   unauthorized: '인증에 실패했습니다.', already_registered: '이미 패스키가 등록된 계정입니다.',
   last_passkey: '마지막 패스키는 삭제할 수 없습니다(지우면 자료를 영영 열 수 없습니다).',
-  no_passkey: '이 계정에는 등록된 패스키가 없습니다. "처음 설정"에서 먼저 등록하세요.',
+  no_passkey: '이 계정에는 등록된 패스키가 없습니다.',
 };
 async function guard(fn) {
   try { await fn(); } catch (e) {
@@ -186,7 +175,6 @@ async function guard(fn) {
 }
 
 $('btn-login').onclick = () => guard(login);
-$('btn-register').onclick = () => guard(registerFirst);
 $('btn-logout').onclick = () => guard(logout);
 $('btn-addkey').onclick = () => guard(addPasskey);
 $('btn-add').onclick = () => guard(async () => {
