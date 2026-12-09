@@ -36,7 +36,9 @@
   <div class="vault-row"><span id="who"></span><button type="button" class="btn btn-secondary" id="btn-logout">로그아웃</button></div>
 
   <h3>비밀 메모</h3>
-  <textarea id="note-text" maxlength="2000" aria-label="새 비밀 메모"></textarea>
+  <div class="vault-row"><label for="note-title">제목</label><input id="note-title" type="text" maxlength="100" class="grow"></div>
+  <label for="note-body">내용</label>
+  <textarea id="note-body" maxlength="5000"></textarea>
   <div class="vault-row">
     <button type="button" class="btn" id="btn-add">메모 저장</button>
     <button type="button" class="btn btn-secondary" id="btn-seed">예시 메모 3개 추가</button>

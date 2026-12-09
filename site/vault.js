@@ -87,16 +87,23 @@ async function render() {
   const v = await api('vault');
   const ul = $('notes'); ul.replaceChildren();
   for (const n of v.notes) {
+    let note;
+    try { note = parseNote(JSON.parse(dec.decode(await open(vaultKey, n)))); } catch { note = { title: '(복호화 실패)', body: '' }; }
     const li = document.createElement('li');
-    const box = document.createElement('div');
-    let text;
-    try { text = JSON.parse(dec.decode(await open(vaultKey, n))).t; } catch { text = '(복호화 실패)'; }
-    const p = document.createElement('div'); p.textContent = text;
+    const det = document.createElement('details'); det.className = 'note';
+    const sum = document.createElement('summary'); sum.textContent = note.title;
+    const body = document.createElement('div'); body.className = 'note-body'; body.textContent = note.body || '(내용 없음)';
     const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = new Date(n.created_at).toLocaleString('ko-KR');
-    box.append(p, meta);
+    det.append(sum, body, meta);
+    const actions = document.createElement('div'); actions.className = 'vault-row';
+    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'btn btn-secondary'; copy.textContent = '내용 복사';
+    copy.onclick = () => guard(async () => {
+      await navigator.clipboard.writeText(note.body);
+      copy.textContent = '복사됨'; setTimeout(() => { copy.textContent = '내용 복사'; }, 1500);
+    });
     const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-secondary'; del.textContent = '삭제';
     del.onclick = () => guard(async () => { await api('vault', { method: 'DELETE', query: { id: n.id } }); await render(); });
-    li.append(box, del); ul.append(li);
+    actions.append(copy, del); li.append(det, actions); ul.append(li);
   }
   if (!v.notes.length) { const li = document.createElement('li'); li.textContent = '저장된 메모가 없습니다.'; ul.append(li); }
 
@@ -114,8 +121,15 @@ async function render() {
   }
 }
 
-async function addNote(text) {
-  const w = await seal(vaultKey, enc.encode(JSON.stringify({ t: text })));
+// 예전 형식({t})도 읽는다: 첫 줄을 제목으로 쓴다
+function parseNote(o) {
+  if (o.title !== undefined) return { title: o.title || '(제목 없음)', body: o.body || '' };
+  const t = String(o.t ?? '');
+  return { title: t.split('\n')[0].slice(0, 40) || '(제목 없음)', body: t };
+}
+
+async function addNote(title, body) {
+  const w = await seal(vaultKey, enc.encode(JSON.stringify({ title, body })));
   await api('vault', { method: 'POST', body: w });
 }
 
@@ -176,10 +190,16 @@ $('btn-register').onclick = () => guard(registerFirst);
 $('btn-logout').onclick = () => guard(logout);
 $('btn-addkey').onclick = () => guard(addPasskey);
 $('btn-add').onclick = () => guard(async () => {
-  const t = $('note-text').value.trim(); if (!t) return;
-  await addNote(t); $('note-text').value = ''; await render();
+  const title = $('note-title').value.trim(), body = $('note-body').value;
+  if (!title && !body.trim()) return;
+  await addNote(title, body); $('note-title').value = ''; $('note-body').value = ''; await render();
 });
 $('btn-seed').onclick = () => guard(async () => {
-  for (const t of ['[가상] 프로젝트 메모: 패스키 인증 구현 계획', '[가상] 지원 목록: 예시 회사 A, 예시 회사 B', '[가상] 개인 회고: 이번 주에 배운 것']) await addNote(t);
+  const seeds = [
+    ['[가상] 프로젝트 메모', '패스키 인증 구현 계획\n1) 등록 2) 로그인 3) 비공개 자료 조회'],
+    ['[가상] 지원 목록', '예시 회사 A - 서류 제출\n예시 회사 B - 면접 대기'],
+    ['[가상] 개인 회고', '이번 주에 배운 것: 챌린지는 한 번만 쓸 수 있다.'],
+  ];
+  for (const [t, b] of seeds) await addNote(t, b);
   await render();
 });
