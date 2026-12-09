@@ -1,0 +1,13 @@
+.vault-area{border:2px dashed #0056b3;border-radius:10px;background:#fff;padding:20px;margin-top:16px}
+.vault-area h2{margin-top:0}
+.vault-public{border-left:4px solid #9aa7b5;padding-left:12px;color:#444}
+.vault-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.vault-row input,.vault-row select,.vault-area textarea{font:inherit;padding:8px 10px;border:1px solid #9aa7b5;border-radius:6px;background:#fff}
+.vault-area textarea{width:100%;box-sizing:border-box;min-height:70px}
+.vault-list{list-style:none;padding:0;margin:12px 0}
+.vault-list li{border:1px solid #d5dde6;border-radius:8px;padding:10px 12px;margin:8px 0;background:#f7f9fc;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.vault-list .meta{color:#667;font-size:.85rem}
+.vault-msg{min-height:1.5em;font-weight:500}
+.vault-msg.err{color:#b00020}
+.vault-msg.ok{color:#14642b}
+.vault-small{font-size:.9rem;color:#556}

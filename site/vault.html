@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>비밀공간 · 한희근 Portfolio</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="vault.css"></head><body>
+<main id="main-content"><div class="container">
+
+<section class="section" aria-labelledby="public-title">
+<p class="vault-public" id="public-title"><strong>공개 영역</strong> — 누구나 볼 수 있는 소개 페이지는 <a href="index.html">포트폴리오 첫 화면</a>입니다. 이 페이지의 아래 상자만 패스키로 들어간 본인에게 보입니다.</p>
+</section>
+
+<section class="vault-area" aria-labelledby="vault-title">
+<h2 id="vault-title">🔒 비공개 영역 (비밀공간)</h2>
+<p class="vault-small">내용은 이 기기에서 암호화한 뒤 저장됩니다. 서버와 DB에는 암호문만 있고, 복호화 키(패스키 PRF에서 파생)는 서버로 가지 않습니다. 이 영역의 자료는 모두 직접 만든 가상 내용입니다.</p>
+<p id="msg" class="vault-msg" role="status" aria-live="polite"></p>
+
+<div id="logged-out">
+  <div class="vault-row">
+    <label for="user">계정</label>
+    <select id="user"><option value="owner">본인 (owner)</option><option value="tester">검증용 시험 계정 (tester)</option></select>
+    <button type="button" class="btn" id="btn-login">패스키로 로그인</button>
+  </div>
+  <details>
+    <summary>처음 설정 (패스키 최초 등록)</summary>
+    <div class="vault-row">
+      <label for="setup-code">설정 코드</label><input id="setup-code" type="password" autocomplete="off">
+      <label for="first-name">패스키 이름</label><input id="first-name" type="text" maxlength="40" value="내 기기">
+      <button type="button" class="btn btn-secondary" id="btn-register">패스키 등록</button>
+    </div>
+    <p class="vault-small">설정 코드를 아는 사람만 계정에 패스키를 처음 등록할 수 있습니다. 비밀번호 입력 칸은 없습니다(설정 코드는 최초 등록 때만 쓰는 일회성 값입니다).</p>
+  </details>
+</div>
+
+<div id="logged-in" hidden>
+  <div class="vault-row"><span id="who"></span><button type="button" class="btn btn-secondary" id="btn-logout">로그아웃</button></div>
+
+  <h3>비밀 메모</h3>
+  <textarea id="note-text" maxlength="2000" aria-label="새 비밀 메모"></textarea>
+  <div class="vault-row">
+    <button type="button" class="btn" id="btn-add">메모 저장</button>
+    <button type="button" class="btn btn-secondary" id="btn-seed">예시 메모 3개 추가</button>
+  </div>
+  <ul id="notes" class="vault-list"></ul>
+
+  <h3>패스키</h3>
+  <ul id="passkeys" class="vault-list"></ul>
+  <div class="vault-row">
+    <label for="new-name">새 패스키 이름</label><input id="new-name" type="text" maxlength="40" value="두 번째 패스키">
+    <button type="button" class="btn btn-secondary" id="btn-addkey">패스키 추가</button>
+  </div>
+</div>
+</section>
+
+</div></main>
+<script src="vendor/simplewebauthn-browser.umd.min.js" integrity="sha384-PooRZPHbxlTQqvT77MmXFljZw/ejCWCN6dhbVk/BxYmBAzNl4lQFcn4pDQUNDRJX" crossorigin="anonymous"></script>
+<script src="vault.js"></script>
+</body></html>

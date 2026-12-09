@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@simplewebauthn/server": "^14.2.0"
+  }
+}

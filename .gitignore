@@ -30,3 +30,4 @@ credentials.json
 out/
 .vercel
 .env*
+node_modules/
