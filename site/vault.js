@@ -122,7 +122,7 @@ async function addNote(text) {
 async function registerFirst() {
   const userId = $('user').value, setupCode = $('setup-code').value, name = $('first-name').value;
   say('패스키를 만드는 중…');
-  const optionsJSON = await api('reg-options', { method: 'POST', body: { user: userId, setupCode } });
+  const optionsJSON = await api('reg-options', { method: 'POST', body: { user: userId, setupCode, name } });
   optionsJSON.extensions = { prf: {} };
   const response = await startRegistration({ optionsJSON });
   await api('reg-verify', { method: 'POST', body: { user: userId, setupCode, name, response } });
@@ -132,7 +132,7 @@ async function registerFirst() {
 
 async function addPasskey() {
   const name = $('new-name').value;
-  const optionsJSON = await api('reg-options', { method: 'POST', body: {} });
+  const optionsJSON = await api('reg-options', { method: 'POST', body: { name } });
   optionsJSON.extensions = { prf: {} };
   const response = await startRegistration({ optionsJSON });
   await api('reg-verify', { method: 'POST', body: { name, response } });
