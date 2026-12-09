@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360">
+  <rect width="440" height="360" fill="#e8f1fb"/>
+  <g fill="#fff" stroke="#a9c8e9">
+    <rect x="36" y="25" width="368" height="80" rx="10"/>
+    <rect x="36" y="144" width="368" height="72" rx="10"/>
+  </g>
+  <rect x="36" y="255" width="368" height="80" rx="10" fill="#0056b3"/>
+  <g fill="none" stroke="#0056b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 112v24m-7-7 7 7 7-7"/>
+    <path d="M220 223v24m-7-7 7 7 7-7"/>
+  </g>
+  <g font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#153758">
+    <text x="220" y="59">역별 승·하차 집계</text>
+    <text x="220" y="88">+ 열차 시간표</text>
+    <text x="220" y="188">승객이 타고 내린 역 역산</text>
+    <text x="220" y="303" fill="#fff">열차별 탑승 인원 추정</text>
+  </g>
+</svg>

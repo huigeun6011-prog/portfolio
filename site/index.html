@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow"><title>한희근 · Han Huigeun | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip-link" href="#main-content">본문 바로가기</a>
+<nav class="navbar" aria-label="주 메뉴"><div class="nav-container"><a href="index.html" class="nav-logo" aria-label="한희근 · Han Huigeun Portfolio">한희근<span class="nav-romanized">&nbsp;· Han Huigeun</span> <small>Portfolio</small></a><div class="nav-links">
+<a href="#intro">Intro</a><div class="nav-projects"><a href="#projects">Projects</a></div><a href="#contact">Contact</a></div></div></nav>
+<main id="main-content" tabindex="-1">
+<section id="intro" data-nav-label="Intro" class="section" tabindex="-1"><div class="container">
+<h1>모호한 요구를 규칙으로 정리해<br>동작하는 시스템으로 만드는 개발자입니다.</h1>
+<div class="core-tags" role="group" aria-label="키워드로 근거 문장 강조">
+<button type="button" class="tag" data-tag="req" aria-pressed="false" title="눌러서 근거 문장 보기"># 요구사항 해석</button>
+<button type="button" class="tag" data-tag="rule" aria-pressed="false" title="눌러서 근거 문장 보기"># 규칙 기반 로직</button>
+<button type="button" class="tag" data-tag="verify" aria-pressed="false" title="눌러서 근거 문장 보기"># 결과 검증</button></div>
+<div aria-live="polite"><p id="tag-status" class="note" hidden></p></div>
+<p>AI와 일할 때는 모호한 요구를 사실과 가정으로 나눠 <strong class="hl-target" data-tags="req">해석하고</strong>, 판단 기준을 직접 정해 <strong class="hl-target" data-tags="rule">규칙으로 옮겨 구현을 맡기며</strong>, 결과는 다른 방법으로 대조해 <strong class="hl-target" data-tags="verify">검증합니다.</strong> 방향과 마무리는 제가 결정합니다. 이 방식으로 <a class="intro-project-link" href="#ax">관련 거래처 장려금 검토 시스템(AX)</a>, <a class="intro-project-link" href="#subway">지하철 혼잡도 추정</a>(상대 순위 버전), <a class="intro-project-link" href="#game">도형 퍼즐 게임</a>, <a class="intro-project-link" href="#diary">Plan-Do-See 다이어리</a>를 만들었습니다.</p>
+</div></section>
+<section id="projects" class="section" tabindex="-1"><div class="container"><h2>Projects</h2>
+<ul class="evidence">
+<li><a href="#ax-result">AX인재전쟁 온라인 상위 5%(2,916명 중)</a></li>
+<li>SKT ALEPH 과제 3건과 대회 과제 1건, 4건 모두 소스 공개</li>
+</ul>
+<div class="project-group">
+<article id="ax" data-nav-label="AX" class="case-study" tabindex="-1" aria-labelledby="ax-title">
+<div class="case-meta">
+<p class="case-context">온라인 과제 대회 · AX인재전쟁 ONLINE</p>
+<a class="case-source" href="https://gitlab.com/4pplemint/samilpwc-1-w07" target="_blank" rel="noopener" aria-label="AX 소스 코드 (GitLab, 새 탭)">소스 코드 <span aria-hidden="true">↗</span></a>
+</div>
+<h3 id="ax-title">AX: 관련 거래처 장려금 검토 시스템</h3>
+<div class="case-block">
+<h4>개요</h4>
+<p>관련 거래처에 지급할 장려금을 따로 보면 각각 승인 한도 안에 들지만, 합산하면 한도를 넘을 수 있습니다. 이 경우를 찾아 다시 승인받게 하는 시스템입니다. 지급과 대사(예정 지급액과 지급 결과를 맞춰 보는 작업)는 모의로 처리했습니다.</p>
+<figure class="hero case-media">
+<img src="assets/ax-02-approval.webp" alt="영업임원이 관련 거래처 묶음의 합산 금액과 경고를 확인하고 승인 또는 반려하는 화면" width="1000" height="625" loading="lazy">
+<figcaption>합산액이 한도를 넘은 건을 영업임원이 다시 검토하는 화면 <a href="assets/ax-02-approval.webp" target="_blank" rel="noopener" aria-label="거래처 합산 장려금 재승인 화면 크게 보기">크게 보기</a></figcaption>
+</figure>
+</div>
+<div class="case-block">
+<h4>문제</h4>
+<p><span class="hl-target" data-tags="req">요구사항이 문서로만 주어졌고 물어볼 담당자가 없었습니다. 문서에 적힌 사실, 제 가정, AI의 추정이 섞이면 이후 구현이 모두 어긋날 수 있었습니다.</span></p>
+</div>
+<div class="case-block">
+<h4>해결</h4>
+<p><span class="hl-target" data-tags="req">사실, 가정, AI의 추정을 나눠 적으며 요구사항을 해석했습니다.</span> <span class="hl-target" data-tags="rule">대표자·주소·정산계좌 중 두 가지 이상이 같으면 같은 묶음의 거래처로 연결하고, 묶음의 지급액을 합산하는 규칙을 적용했습니다.</span> 여기에 네 가지를 더 제안했습니다.</p>
+<ul>
+<li>과거 지급 점검: 비슷한 건이 이전에 있었을 수 있다고 생각해 넣었습니다.</li>
+<li>판단 선례: 같은 근거로 뜨는 경고를 매번 다시 판단하는 것이 번거로워 넣었습니다. <span class="hl-target" data-tags="rule">단, 근거가 되는 거래처 정보가 바뀌면 선례를 무효로 합니다.</span>
+<figure class="hero case-media">
+<img src="assets/ax-02b-precedents.webp" alt="판단 선례 후보 두 건을 확인하고 허가하거나 불허하는 화면" width="1000" height="625" loading="lazy">
+<figcaption>판단 선례 후보를 검토해 허가하거나 불허하는 화면입니다. <a href="assets/ax-02b-precedents.webp" target="_blank" rel="noopener" aria-label="AX 판단 선례 화면 크게 보기">크게 보기</a></figcaption>
+</figure>
+</li>
+<li>CSV 가져오기: 중간에 자료를 추가해야 하는 경우가 있다고 생각해 넣었습니다.</li>
+<li><span class="hl-target" data-tags="verify">SQL 대조 화면: 로직대로 동작하더라도, 제3자는 그 결과가 올바른 로직으로 나온 것인지 알기 어렵다고 생각해 넣었습니다. 결과마다 도출에 쓴 SQL을 함께 적어 두어 그대로 돌려 볼 수 있고, 원하는 SQL을 직접 실행할 수도 있습니다. 원본에 검출 규칙 5개를 SQL로 적용한 결과는 시스템과 일치했습니다.</span></li>
+</ul>
+</div>
+<div id="ax-result" class="case-block">
+<h4>결과</h4>
+<p>AX인재전쟁 온라인 1회차 삼일PwC 과제에서 참가자 2,916명 중 상위 5%의 성적을 인증받았습니다(2026-11-23, 조코딩AX파트너스 발급). 인증 번호는 AXW1-FU3L-3CW6이며, <a href="https://axacademy.ai/axwar/cert/iLTUmuca7SZHqeNppCwaB5PA" target="_blank" rel="noopener" aria-label="AX인재전쟁 상위 5% 인증서 확인 (새 탭)">인증서 확인 <span aria-hidden="true">↗</span></a>에서 확인할 수 있습니다.</p>
+<figure class="hero case-media case-cert">
+<img src="assets/ax-cert-top5.webp" alt="AX인재전쟁 온라인 1회차 삼일PwC 과제 참가자 2,916명 중 상위 5% 성적을 인증하는 인증서 카드" width="480" height="600" loading="lazy">
+<figcaption>상위 5% 인증서 카드 (발급 2026-11-23, 인증 번호 AXW1-FU3L-3CW6)</figcaption>
+</figure>
+</div>
+<div class="case-block case-roles">
+<h4>역할</h4>
+<dl>
+<div><dt>직접</dt><dd>요구사항 해석, 규칙 적용 결정, 네 가지 기능 제안, 화면을 써 보고 수정 지시, 결과 확인</dd></div>
+<div><dt>AI</dt><dd>화면·서버 코드, 검증 스크립트와 문서 작성</dd></div>
+</dl>
+</div>
+<div class="proj-links"><a class="btn btn-secondary" href="https://gitlab.com/4pplemint/samilpwc-1-w07" target="_blank" rel="noopener">소스 코드 (GitLab)</a></div>
+</article>
+
+<article id="subway" data-nav-label="Subway" class="case-study" tabindex="-1" aria-labelledby="subway-title">
+<div class="case-meta">
+<p class="case-context">SKT ALEPH 과정 · API 활용 과제 (완료, 상대 순위 버전)</p>
+<a class="case-source" href="https://gitlab.com/4pplemint/t04-api" target="_blank" rel="noopener" aria-label="지하철 소스·실험 기록 (GitLab, 새 탭)">소스·실험 기록 <span aria-hidden="true">↗</span></a>
+</div>
+<h3 id="subway-title">대전 지하철 승객 혼잡도 추정</h3>
+<div class="case-block">
+<h4>개요</h4>
+<p>역별 승·하차 인원과 시간표로 시간대·역 사이의 상대적 혼잡 순서를 추정하고, 이를 이동 시간과 함께 써서 덜 붐비는 시간대와 가볼 만한 장소를 추천하는 앱을 만들었습니다. 완성한 버전은 시간대·역 사이의 상대적 순서만 추천에 씁니다. 장소 자체의 방문객 수는 추정하지 않습니다.</p>
+<figure class="hero case-media">
+<img src="assets/subway-02-result-daejeon-station.webp" alt="잔잔한 D의 대전역 추천 결과 화면. 왼쪽에 지도, 오른쪽에 가까운 장소와 예상 탑승 인원 목록이 표시되어 있습니다." width="1000" height="625" loading="lazy">
+<figcaption>대전역 기준 프로토타입 추천 화면. <a href="assets/subway-02-result-daejeon-station.webp" target="_blank" rel="noopener" aria-label="대전역 가까운 장소 추천 결과 크게 보기">크게 보기</a></figcaption>
+</figure>
+</div>
+<div class="case-block">
+<h4>문제</h4>
+<p><span class="hl-target" data-tags="req">가진 데이터는 역별 승·하차 합계뿐이라 열차 한 대의 탑승 인원은 알 수 없습니다. 대전에는 실제 열차별 탑승 인원 자료가 없어 추정값을 정답과 직접 비교할 수 없습니다.</span></p>
+</div>
+<div class="case-block">
+<h4>시도한 방법</h4>
+<ol>
+<li><span class="hl-target" data-tags="verify">승·하차 인원을 열차별로 똑같이 나눈 뒤 종점의 탑승 인원이 0명에 가까운지 확인했습니다. 종점 추정치가 0명에서 벗어나 이 방법은 버렸습니다.</span></li>
+<li><span class="hl-target" data-tags="rule">기존 연구의 방법은 대전 상황에 맞지 않아, 승·하차 인원과 열차 운행의 물리적 제약만으로 역산하는 쪽을 택했습니다.</span></li>
+<li><span class="hl-target" data-tags="verify">다른 도시(항저우)의 정답 자료와 비교해 보니 절대 인원수보다 시간대·역의 상대적 순서가 활용하기에 적합했습니다.</span></li>
+</ol>
+<p>다른 역산 방법도 시험했지만 절대 인원수는 끝내 믿을 만하지 않아, 상대적 순서만 추천에 쓰는 버전으로 마무리했습니다.</p>
+<figure class="hero case-media">
+<img src="assets/subway-02-result-daejeon-station-far.webp" alt="대전역에서 지하철로 갈 만한 장소를 추천하고 지도에 이동 경로를 표시한 화면" width="1000" height="625" loading="lazy">
+<figcaption>프로토타입의 「지하철로 멀리」 탭 · 대전역에서 추천 장소로 가는 지하철 경로입니다. <a href="assets/subway-02-result-daejeon-station-far.webp" target="_blank" rel="noopener" aria-label="대전역 지하철 경로 추천 결과 크게 보기">크게 보기</a></figcaption>
+</figure>
+</div>
+<div class="case-block">
+<h4>결과와 한계</h4>
+<ul>
+<li>절대 인원수는 신뢰할 수 없어 순위만 사용합니다.</li>
+<li>쓸 수 있는 것은 시간대·역 사이의 상대적 순서이며, 항저우 정답 자료와 비교해 뒷받침했습니다.</li>
+<li>대전 자체 검증은 실제 피크 사례 18건뿐입니다.</li>
+<li>한산한 쪽의 순서는 검증 대상에서 빠져 있습니다.</li>
+</ul>
+</div>
+<div class="case-block case-roles">
+<h4>역할</h4>
+<dl>
+<div><dt>직접</dt><dd>균등 분할 검증 지시, 기존 연구 탐색 지시와 부적합 판단, 방향 전환 지시, 다른 도시로 검증하자는 제안, 결과를 보고 다음 방향 결정, 상대 순위 버전으로 마무리하는 결정</dd></div>
+<div><dt>AI</dt><dd>제가 정한 방향에 따른 실험과 코드 작성, 결과 해석의 대부분</dd></div>
+</dl>
+</div>
+<div class="proj-links"><a class="btn" href="https://huigeun6011-prog.github.io/T04-API/" target="_blank" rel="noopener" aria-label="잔잔한 D 서비스 열어보기 (새 탭)">서비스 열어보기 <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://gitlab.com/4pplemint/t04-api" target="_blank" rel="noopener">소스·실험 기록 (GitLab)</a></div>
+</article>
+
+<article id="game" data-nav-label="Game" class="case-study case-game" tabindex="-1" aria-labelledby="game-title">
+<div class="case-meta">
+<p class="case-context">SKT ALEPH 과정 · 게임 제작 과제</p>
+<a class="case-source" href="https://gitlab.com/4pplemint/t02-mini-game" target="_blank" rel="noopener" aria-label="게임 소스 코드 (GitLab, 새 탭)">소스 코드 <span aria-hidden="true">↗</span></a>
+</div>
+<h3 id="game-title">Edge-to-Edge: 도형 퍼즐 게임</h3>
+<div class="case-block">
+<h4>개요</h4>
+<p>도형을 변끼리 맞닿게 배치해 빈틈을 줄이는 퍼즐입니다. 규칙은 단순해도 더 나은 배치가 있는지 쉽게 확인할 수 없는 문제를 만들고 싶었습니다. 점수는 모든 도형을 감싸는 바깥 테두리(그림의 노란 점선) 안에서 도형이 채운 면적의 비율입니다.</p>
+<figure class="hero case-media case-preview">
+<picture>
+<source media="print" srcset="assets/game-snap-still.webp">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/game-snap-still.webp">
+<img src="assets/game-snap-preview.webp" alt="실제 게임에서 여러 도형을 차례로 맞닿은 변에 붙이는 장면" width="400" height="300">
+</picture>
+<figcaption>게임 시연 · 여러 도형이 서로의 변에 맞춰 붙는 장면</figcaption>
+</figure>
+<figure class="hero case-media">
+<img src="assets/game-hull.webp" alt="쉬움 모드 튜토리얼에서 노란 점선이 모든 도형을 감싼 바깥 테두리를 표시한 화면" width="2560" height="1440" loading="lazy">
+<figcaption>쉬움 모드 튜토리얼 · 노란 점선 안에서 도형이 채운 면적의 비율이 점수입니다. <a href="assets/game-hull.webp" target="_blank" rel="noopener" aria-label="게임 점수 계산 튜토리얼 크게 보기">크게 보기</a></figcaption>
+</figure>
+</div>
+<div class="case-block">
+<h4>문제</h4>
+<p><span class="hl-target" data-tags="verify">직접 플레이하다 두 가지 오류를 발견했습니다.</span> 도형의 변을 딱 맞댔는데도 작은 계산 오차 때문에 겹쳤다고 판정되는 경우, 그리고 도형이 엉뚱한 변에 붙는 경우입니다.</p>
+</div>
+<div class="case-block">
+<h4>해결</h4>
+<p><span class="hl-target" data-tags="rule">겹침은 실제로 겹친 면적을 기준으로 삼고 아주 작은 값은 오차로 허용하도록 정했습니다. 도형은 바깥 변에만, 일정 거리 안에서 붙고, 회전·뒤집기 후보 중 가장 가까운 유효한 자리를 고릅니다. 이 로직은 제가 정했습니다.</span> 오류 지점은 AI가 남긴 로그를 읽어 짚었고, 그래도 풀리지 않으면 제가 해결 로직을 설계해 구현을 지시했습니다.</p>
+<figure class="hero case-result">
+<img src="assets/game-hard-result.webp" alt="별 모양 빈틈을 둘러싸고 도형을 배치한 화면. 하단 성공 표시줄에 80% 목표를 넘긴 86.71% 점수가 표시됩니다." width="1362" height="766" loading="lazy">
+<figcaption>어려움 모드 목표 달성 화면 <a href="assets/game-hard-result.webp" target="_blank" rel="noopener" aria-label="어려움 모드 목표 달성 화면 크게 보기">크게 보기</a></figcaption>
+</figure>
+</div>
+<div class="case-block case-roles">
+<h4>역할</h4>
+<dl>
+<div><dt>직접</dt><dd>게임 구상과 규칙 설계, 플레이로 오류 발견, 로그를 읽어 원인 짚기, 겹침 판정 기준과 변 맞춤 로직 설계</dd></div>
+<div><dt>AI</dt><dd>게임 코드 작성, 로그 추가, 설계한 로직을 코드로 구현</dd></div>
+</dl>
+</div>
+<div class="proj-links"><a class="btn" href="https://t02-mini-game-733555.gitlab.io/" target="_blank" rel="noopener" aria-label="Edge-to-Edge 게임 열어보기 (새 탭)">게임 열어보기 <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://gitlab.com/4pplemint/t02-mini-game" target="_blank" rel="noopener">소스 코드 (GitLab)</a></div>
+</article>
+
+<article id="diary" data-nav-label="Diary" class="case-study" tabindex="-1" aria-labelledby="diary-title">
+<div class="case-meta">
+<p class="case-context">SKT ALEPH 과정 · 다이어리 제작 과제 (과제 6·7)</p>
+<a class="case-source" href="https://github.com/huigeun6011-prog/T06-plan-do-see" target="_blank" rel="noopener" aria-label="다이어리 소스 코드 (GitHub, 새 탭)">소스 코드 <span aria-hidden="true">↗</span></a>
+</div>
+<h3 id="diary-title">Plan-Do-See 다이어리</h3>
+<div class="case-block">
+<h4>개요</h4>
+<p>제가 매주 하는 메이플스토리 보스 루틴을 계획하고, 실제로 한 기록과 회고까지 남기는 개인용 다이어리입니다. 계획, 할 일, 실행 기록, 회고를 서버 DB에서 서로 연결해 저장합니다.</p>
+<div class="case-diary-set">
+<figure class="hero case-media case-diary">
+<img src="assets/diary-week.webp" alt="캐릭터별 주간 수익 현황과 보스 할 일 목록이 보이는 다이어리 주간 화면" width="1600" height="900" loading="lazy">
+<figcaption>계획 · 주간 화면. 캐릭터별 수익 현황과 보스 할 일 목록입니다. 캐릭터는 직업 별칭(렌, 레테, 윈브, 엔버)으로만 표시됩니다. <a href="assets/diary-week.webp" target="_blank" rel="noopener" aria-label="다이어리 주간 화면 크게 보기">크게 보기</a></figcaption>
+</figure>
+<figure class="hero case-media case-diary">
+<img src="assets/diary-today.webp" alt="주간 화면 위에 오늘 계획 패널이 열려 있고, 캐릭터 선택, 가용 시간 30·60·90·120분 버튼, 확정 버튼이 보이는 화면" width="1600" height="900" loading="lazy">
+<figcaption>계획 · 오늘 계획 패널. 오늘 할 캐릭터와 쓸 수 있는 시간(30·60·90·120분)을 고르고 &lsquo;확정&rsquo;합니다. 확정은 하루 한 번입니다. <a href="assets/diary-today.webp" target="_blank" rel="noopener" aria-label="오늘 계획 패널 화면 크게 보기">크게 보기</a></figcaption>
+</figure>
+<figure class="hero case-media case-diary">
+<img src="assets/diary-retro.webp" alt="11/26~12/2 주간 회고 창. 계획 54건, 완료 53건, 막힘 1건, 지연 1건과 캐릭터별 보스 목록이 보입니다." width="1160" height="677" loading="lazy">
+<figcaption>회고 · 주간 회고 창(11/26~12/2). 계획 54건, 완료 53건, 막힘 1건, 지연 1건, 예상과 실제 시간의 차이, 캐릭터별 목록을 한 화면에서 봅니다. <a href="assets/diary-retro.webp" target="_blank" rel="noopener" aria-label="주간 회고 창 크게 보기">크게 보기</a></figcaption>
+</figure>
+</div>
+<p class="note credit">게임 이미지의 저작권은 NEXON Korea 및 원 권리자에게 있습니다.</p>
+</div>
+<div class="case-block">
+<h4>문제</h4>
+<p><span class="hl-target" data-tags="req">쓰던 체크리스트 사이트는 매주 초기화되고 기록을 남기지 않아, 계획과 실제가 얼마나 달랐는지 볼 수 없었습니다.</span> 이 다이어리는 계획과 실제를 함께 남깁니다.</p>
+</div>
+<div class="case-block">
+<h4>해결</h4>
+<p>주간 화면은 보기 모드와 수정 모드로 나뉩니다. 수정 내용은 브라우저에 초안으로 모아 두었다가 &lsquo;반영&rsquo; 한 번으로 서버에 저장합니다. 하루 단위로는 &lsquo;오늘 N분&rsquo; 분량을 제안합니다. <span class="hl-target" data-tags="rule">주간 초기화는 목요일 00:00(KST)입니다.</span> 서버는 SQL을 직접 작성해(값은 따로 넘기는 방식) DB에 접근하고, 테스트는 Vitest로 합니다.</p>
+<p>과제 7에서 로그인과 본인 전용 접근을 더했습니다.</p>
+</div>
+<div class="case-block case-roles">
+<h4>역할</h4>
+<dl>
+<div><dt>직접</dt><dd>방향 결정, 화면을 써 보고 수정 요청, 허용 목록과 가입 차단으로 본인 전용 도구로 한정, 이메일·비밀번호 계정과 비밀번호 재설정 방식 선택</dd></div>
+<div><dt>AI</dt><dd>설계, 코드, 테스트, 문서 작성</dd></div>
+</dl>
+</div>
+<div class="proj-links"><a class="btn btn-secondary" href="https://github.com/huigeun6011-prog/T06-plan-do-see" target="_blank" rel="noopener">소스 코드 (GitHub)</a></div>
+</article>
+</div>
+</div></section>
+<section id="stack" data-nav-label="쓴 기술" class="section" tabindex="-1"><div class="container"><h2>쓴 기술</h2>
+<dl class="tech-index">
+<div><dt>Next.js</dt><dd>React 기반 웹 프레임워크. 다이어리의 화면과 서버 코드를 한 프로젝트로 구성.</dd><dd class="tech-projects"><span>다이어리</span></dd></div>
+<div><dt>TypeScript</dt><dd>자료의 형태를 미리 적어 두는 JavaScript. 다이어리 코드 전체에 사용.</dd><dd class="tech-projects"><span>다이어리</span></dd></div>
+<div><dt>Neon Postgres</dt><dd>서버에서 쓰는 Postgres DB. 계획·할 일·실행 기록·회고를 연결해 저장하며, 파라미터를 분리한 SQL을 직접 작성.</dd><dd class="tech-projects"><span>다이어리</span></dd></div>
+<div><dt>Vercel</dt><dd>웹 앱을 올려 두고 실행하는 호스팅 서비스.</dd><dd class="tech-projects"><span>다이어리</span></dd></div>
+<div><dt>Vitest</dt><dd>자동 테스트 도구.</dd><dd class="tech-projects"><span>다이어리</span></dd></div>
+<div><dt>Python</dt><dd>서버에서 장려금 검토·승인과 모의 지급 처리를 구현하고, 열차별 탑승 인원을 역산하는 수치 최적화 실험과 혼잡도 예측에 사용.</dd><dd class="tech-projects"><span>AX</span><span>지하철</span></dd></div>
+<div><dt>SQLite</dt><dd>거래처·검토·지급 정보를 저장.</dd><dd class="tech-projects"><span>AX</span></dd></div>
+<div><dt>SQL</dt><dd>원본 자료에 검출 규칙을 따로 적용해 시스템 결과와 대조.</dd><dd class="tech-projects"><span>AX</span></dd></div>
+<div><dt>HTML/CSS(서버 렌더링)</dt><dd>서버가 화면(HTML)을 만들어 보내는 방식.</dd><dd class="tech-projects"><span>AX</span></dd></div>
+<div><dt>Docker</dt><dd>앱과 실행 환경을 한 묶음으로 포장해 어느 컴퓨터에서나 같게 돌리는 도구.</dd><dd class="tech-projects"><span>AX</span></dd></div>
+<div><dt>scikit-learn</dt><dd>파이썬 머신러닝 도구 모음. 예측 모델(HistGradientBoosting) 학습에 사용.</dd><dd class="tech-projects"><span>지하철</span></dd></div>
+<div><dt>NumPy</dt><dd>수치 배열을 빠르게 계산하는 도구.</dd><dd class="tech-projects"><span>지하철</span></dd></div>
+<div><dt>Pandas</dt><dd>표 형태의 데이터를 다루는 도구.</dd><dd class="tech-projects"><span>지하철</span></dd></div>
+<div><dt>SciPy</dt><dd>과학 계산 도구 모음. 역산 실험의 최적화 계산과 신호 처리(평활화·피크 탐지)에 사용.</dd><dd class="tech-projects"><span>지하철</span></dd></div>
+<div><dt>JavaScript</dt><dd>브라우저에서 도형을 움직이고 변에 맞춰 붙이는 등 게임 동작을 처리.</dd><dd class="tech-projects"><span>게임</span></dd></div>
+<div><dt>HTML5 Canvas</dt><dd>브라우저 화면에 도형을 직접 그리는 기능.</dd><dd class="tech-projects"><span>게임</span></dd></div>
+<div><dt>d3-polygon</dt><dd>다각형 계산용 작은 라이브러리. 도형을 감싸는 볼록 껍질 계산에 사용.</dd><dd class="tech-projects"><span>게임</span></dd></div>
+<div><dt>localStorage</dt><dd>브라우저에 게임 저장 데이터를 보관하는 기능.</dd><dd class="tech-projects"><span>게임</span></dd></div>
+</dl></div></section>
+<section id="education" data-nav-label="학력" class="section" tabindex="-1"><div class="container"><h2>학력</h2>
+<dl class="edu">
+<div><dt>학교</dt><dd>성균관대학교</dd></div>
+<div><dt>제1전공</dt><dd>수학과 · 학점 3.79/4.5</dd></div>
+<div><dt>제2전공</dt><dd>소프트웨어학과 · 학점 3.89/4.5</dd></div>
+<div><dt>재학 기간</dt><dd>2017.03 ~ 2023.08</dd></div>
+</dl></div></section>
+<section id="contact" data-nav-label="Contact" class="section" tabindex="-1"><div class="container"><h2>Contact</h2>
+<div class="proj-links">
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeuELbyhLSwFo2hGWP2wWNcTQwmqqum85nHFR7FNVnGnUss9w/viewform?usp=header" target="_blank" rel="noopener">문의 남기기 (구글 폼)</a>
+<span id="email-reveal" hidden><button type="button" class="btn btn-secondary">이메일 주소 보기</button></span>
+</div>
+<p class="print-only">이메일: huigeun6011@gmail.com</p>
+<noscript><p>huigeun6011 [at] gmail [dot] com</p></noscript>
+<p>GitHub: <a href="https://github.com/huigeun6011-prog" target="_blank" rel="noopener">github.com/huigeun6011-prog</a></p>
+<p>GitLab: <a href="https://gitlab.com/4pplemint" target="_blank" rel="noopener">gitlab.com/4pplemint</a></p>
+</div></section></main>
+<script>
+const emailReveal = document.getElementById('email-reveal');
+const emailButton = emailReveal.querySelector('button');
+emailButton.addEventListener('click', function() {
+  const address = ['huigeun6011', 'gmail.com'].join('@');
+  const emailLink = document.createElement('a');
+  emailLink.href = 'mailto:' + address;
+  emailLink.textContent = address;
+  emailButton.replaceWith(emailLink);
+  emailLink.focus();
+});
+emailReveal.hidden = false;
+
+const tagButtons = Array.from(document.querySelectorAll('.core-tags button[data-tag]'));
+const highlightTargets = document.querySelectorAll('.hl-target[data-tags]');
+const tagStatus = document.getElementById('tag-status');
+
+tagButtons.forEach(function(button) {
+  button.addEventListener('click', function() {
+    const pressed = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(pressed));
+
+    const activeButtons = tagButtons.filter(tag => tag.getAttribute('aria-pressed') === 'true');
+    const activeTags = new Set(activeButtons.map(tag => tag.dataset.tag));
+    let count = 0;
+
+    highlightTargets.forEach(function(target) {
+      const matches = target.dataset.tags.split(/\s+/).some(tag => activeTags.has(tag));
+      target.classList.toggle('hl-active', matches);
+      if (matches) count += 1;
+    });
+
+    const labels = activeButtons.map(tag => '「' + tag.textContent.trim().replace(/^#\s*/, '') + '」');
+    tagStatus.hidden = labels.length === 0;
+    tagStatus.textContent = labels.length
+      ? labels.join('·') + ' 근거를 소개와 아래 프로젝트에서 강조했습니다 (' + count + '곳)'
+      : '';
+  });
+});
+
+const navbar = document.querySelector('.navbar');
+const projectsNav = navbar.querySelector('.nav-projects');
+const projectsSection = document.getElementById('projects');
+const projects = Array.from(projectsSection.querySelectorAll('article[id][data-nav-label]'));
+const destinations = Array.from(document.querySelectorAll('main :is(section, article)[id][data-nav-label]'));
+const projectGroupStarts = new Set(projects.filter((project, index) =>
+  index > 0 && project.parentElement !== projects[index - 1].parentElement
+));
+const projectsButton = document.createElement('button');
+const projectMenu = document.createElement('ul');
+const projectLabel = document.createElement('span');
+
+projectsButton.type = 'button';
+projectsButton.className = 'projects-toggle';
+projectsButton.innerHTML = 'Projects <span aria-hidden="true">▾</span>';
+projectsButton.setAttribute('aria-expanded', 'false');
+projectsButton.setAttribute('aria-controls', 'project-menu');
+
+projectMenu.id = 'project-menu';
+projectMenu.className = 'project-menu';
+projectMenu.hidden = true;
+const projectLinks = projects.map(project => {
+  const item = document.createElement('li');
+  if (projectGroupStarts.has(project)) {
+    item.className = 'project-menu-divider';
+  }
+  const link = document.createElement('a');
+  link.href = '#' + project.id;
+  link.textContent = project.dataset.navLabel;
+  item.append(link);
+  projectMenu.append(item);
+  return link;
+});
+
+projectLabel.className = 'project-label';
+projectLabel.setAttribute('aria-hidden', 'true');
+projectsNav.replaceChildren(projectsButton, projectLabel, projectMenu);
+
+const sectionRail = document.createElement('nav');
+sectionRail.className = 'section-rail';
+sectionRail.setAttribute('aria-label', '페이지 구간');
+const railLinks = new Map(destinations.map(destination => {
+  const link = document.createElement('a');
+  const label = document.createElement('span');
+  link.href = '#' + destination.id;
+  label.textContent = destination.dataset.navLabel;
+  link.classList.toggle('rail-group-start', projectGroupStarts.has(destination));
+  link.append(label);
+  sectionRail.append(link);
+  return [destination, link];
+}));
+navbar.after(sectionRail);
+
+const mobileNav = window.matchMedia('(max-width: 650px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const intro = document.getElementById('intro');
+const contact = document.getElementById('contact');
+const pageEnd = document.body;
+const introLink = navbar.querySelector('a[href="#intro"]');
+const contactLink = navbar.querySelector('a[href="#contact"]');
+const viewport = document.documentElement;
+let currentLabel = '';
+let currentNavItem;
+let currentRailLink;
+let scrollReference = window.scrollY;
+let framePending = false;
+
+function setProjectsOpen(open) {
+  projectMenu.hidden = !open;
+  projectsButton.setAttribute('aria-expanded', String(open));
+  if (open) showNavbar();
+}
+
+projectsButton.addEventListener('click', () => setProjectsOpen(projectMenu.hidden));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !projectMenu.hidden) {
+    event.preventDefault();
+    setProjectsOpen(false);
+    projectsButton.focus();
+  }
+});
+projectsNav.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+  event.preventDefault();
+  setProjectsOpen(true);
+  const index = projectLinks.indexOf(event.target);
+  const direction = event.key === 'ArrowDown' ? 1 : -1;
+  const next = index < 0
+    ? (direction > 0 ? 0 : projectLinks.length - 1)
+    : (index + direction + projectLinks.length) % projectLinks.length;
+  projectLinks[next]?.focus();
+});
+projectsNav.addEventListener('focusout', event => {
+  if (!projectsNav.contains(event.relatedTarget)) setProjectsOpen(false);
+});
+document.addEventListener('click', event => {
+  if (!projectsNav.contains(event.target)) setProjectsOpen(false);
+});
+navbar.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  setProjectsOpen(false);
+  if (mobileNav.matches) {
+    // Mobile fragment jumps land instantly with the sticky bar visible.
+    showNavbar();
+    requestAnimationFrame(showNavbar);
+  }
+});
+navbar.addEventListener('focusin', showNavbar);
+
+function showNavbar() {
+  navbar.classList.remove('nav-hidden');
+  scrollReference = Math.max(0, window.scrollY);
+}
+
+function updateProjectLabel(label) {
+  if (label === currentLabel) return;
+  currentLabel = label;
+  projectLabel.querySelector('.label-leaving')?.remove();
+  const previous = projectLabel.firstElementChild;
+  if (previous && !reducedMotion.matches) {
+    previous.getAnimations().forEach(animation => animation.cancel());
+    previous.classList.add('label-leaving');
+    previous.animate(
+      [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
+      { duration: 180, easing: 'ease-in-out', fill: 'forwards' }
+    ).addEventListener('finish', () => previous.remove());
+  } else {
+    previous?.remove();
+  }
+  if (!label) return;
+  const next = document.createElement('span');
+  next.textContent = label;
+  projectLabel.append(next);
+  if (!reducedMotion.matches) {
+    next.animate(
+      [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }],
+      { duration: 180, easing: 'ease-in-out' }
+    );
+  }
+}
+
+function updateNavigation() {
+  framePending = false;
+  const position = Math.max(0, window.scrollY);
+  if (!mobileNav.matches || position === 0 || !projectMenu.hidden) {
+    showNavbar();
+  } else if (Math.abs(position - scrollReference) >= 10) {
+    navbar.classList.toggle('nav-hidden', position > scrollReference);
+    scrollReference = position;
+  }
+
+  // Use the same position as the fragment anchors for the active section.
+  const offset = parseFloat(getComputedStyle(viewport).scrollPaddingTop) + 2;
+  const projectBounds = projectsSection.getBoundingClientRect();
+  const insideProjects = projectBounds.top <= offset && projectBounds.bottom > offset;
+  const candidate = destinations.findLast(destination => destination.getBoundingClientRect().top <= offset);
+  const atPageEnd = pageEnd.getBoundingClientRect().bottom <= viewport.clientHeight + 1;
+  const activeSection = insideProjects
+    ? (projects.includes(candidate) ? candidate : projects[0])
+    : (atPageEnd ? contact : candidate);
+  updateProjectLabel(insideProjects ? activeSection?.dataset.navLabel ?? '' : '');
+
+  let nextNavItem;
+  if (insideProjects) nextNavItem = projectsButton;
+  else if (activeSection === contact) nextNavItem = contactLink;
+  else if (activeSection === intro) nextNavItem = introLink;
+  if (nextNavItem !== currentNavItem) {
+    currentNavItem?.removeAttribute('aria-current');
+    nextNavItem?.setAttribute('aria-current', 'location');
+    currentNavItem = nextNavItem;
+  }
+
+  const nextRailLink = railLinks.get(activeSection);
+  if (nextRailLink !== currentRailLink) {
+    currentRailLink?.removeAttribute('aria-current');
+    nextRailLink?.setAttribute('aria-current', 'location');
+    currentRailLink = nextRailLink;
+  }
+}
+
+function queueNavigationUpdate() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(updateNavigation);
+}
+
+window.addEventListener('scroll', queueNavigationUpdate, { passive: true });
+window.addEventListener('resize', queueNavigationUpdate);
+window.addEventListener('hashchange', () => {
+  if (mobileNav.matches) showNavbar();
+  queueNavigationUpdate();
+});
+window.addEventListener('load', () => {
+  showNavbar();
+  queueNavigationUpdate();
+});
+reducedMotion.addEventListener('change', () => {
+  projectLabel.querySelector('.label-leaving')?.remove();
+  projectLabel.firstElementChild?.getAnimations().forEach(animation => animation.cancel());
+});
+updateNavigation();
+</script>
+</body></html>
