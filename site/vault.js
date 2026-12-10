@@ -182,12 +182,3 @@ $('btn-add').onclick = () => guard(async () => {
   if (!title && !body.trim()) return;
   await addNote(title, body); $('note-title').value = ''; $('note-body').value = ''; await render();
 });
-$('btn-seed').onclick = () => guard(async () => {
-  const seeds = [
-    ['[가상] 프로젝트 메모', '패스키 인증 구현 계획\n1) 등록 2) 로그인 3) 비공개 자료 조회'],
-    ['[가상] 지원 목록', '예시 회사 A - 서류 제출\n예시 회사 B - 면접 대기'],
-    ['[가상] 개인 회고', '이번 주에 배운 것: 챌린지는 한 번만 쓸 수 있다.'],
-  ];
-  for (const [t, b] of seeds) await addNote(t, b);
-  await render();
-});
