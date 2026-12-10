@@ -1,15 +1,29 @@
 .vault-area{border:2px dashed #0056b3;border-radius:10px;background:#fff;padding:20px;margin-top:16px}
 .vault-area h2{margin-top:0}
 .vault-public{border-left:4px solid #9aa7b5;padding-left:12px;color:#444}
-.vault-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.vault-row input,.vault-row select,.vault-area textarea{font:inherit;padding:8px 10px;border:1px solid #9aa7b5;border-radius:6px;background:#fff}
-.vault-area textarea{width:100%;box-sizing:border-box;min-height:70px}
-.vault-list{list-style:none;padding:0;margin:12px 0}
-.vault-list li{border:1px solid #d5dde6;border-radius:8px;padding:10px 12px;margin:8px 0;background:#f7f9fc;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.vault-list .meta{color:#667;font-size:.85rem}
+.vault-small{font-size:.9rem;color:#556}
 .vault-msg{min-height:1.5em;font-weight:500}
 .vault-msg.err{color:#b00020}
 .vault-msg.ok{color:#14642b}
-.vault-small{font-size:.9rem;color:#556}
-.vault-list li{align-items:flex-start}.vault-list details.note{flex:1;min-width:0}.vault-list summary{cursor:pointer;font-weight:700}.note-body{white-space:pre-wrap;margin:8px 0;padding:8px 10px;background:#fff;border:1px solid #d5dde6;border-radius:6px}.vault-list li .vault-row{margin:0;flex-shrink:0}
-.vault-row .grow{flex:1;min-width:12rem}
+.vault-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+
+/* 항목명은 위, 입력칸은 아래 */
+.vault-field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.vault-field label{font-weight:700;font-size:.95rem}
+.vault-field input,.vault-field select,.vault-field textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #9aa7b5;border-radius:6px;background:#fff}
+.vault-field textarea{min-height:140px;resize:vertical}
+
+/* 메모 목록: 제목만 쭉 보이고, 누르면 본문이 크게 열림 */
+.vault-list{list-style:none;padding:0;margin:14px 0}
+.vault-list li{border:1px solid #d5dde6;border-radius:8px;margin:8px 0;background:#f7f9fc}
+.vault-list .meta{color:#667;font-size:.85rem}
+details.note summary{cursor:pointer;font-weight:700;padding:12px 14px;list-style-position:inside}
+.note-body{white-space:pre-wrap;word-break:break-word;font-size:1.05rem;line-height:1.7;min-height:8rem;margin:0 14px;padding:14px;background:#fff;border:1px solid #d5dde6;border-radius:6px}
+.note-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:8px 14px 12px}
+.note-foot .meta{margin-right:auto}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #c3ccd6;border-radius:8px;background:#fff;color:#0056b3;cursor:pointer}
+.icon-btn:hover{background:#e8f1fb}
+.icon-btn:focus-visible{outline:3px solid #0056b3;outline-offset:2px}
+
+/* 패스키 목록 */
+.vault-list li:not(:has(details)){display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px}

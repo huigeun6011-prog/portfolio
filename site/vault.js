@@ -81,6 +81,23 @@ async function login() {
   say('로그인했습니다.', 'ok');
 }
 
+// 아이콘(인라인 SVG). 복사: 네모 두 개가 겹친 모양, 삭제: 휴지통
+const ICON_COPY = ['M9 9h11v11H9z', 'M5 15V4h11'];
+const ICON_TRASH = ['M3 6h18', 'M8 6V4h8v2', 'M6 6l1 14h10l1-14', 'M10 11v6', 'M14 11v6'];
+const ICON_CHECK = ['M5 12l5 5L20 7'];
+function svgIcon(paths) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  for (const d of paths) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); svg.append(p); }
+  return svg;
+}
+function iconButton(label, paths) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn';
+  b.setAttribute('aria-label', label); b.title = label; b.append(svgIcon(paths));
+  return b;
+}
+
 async function render() {
   $('logged-out').hidden = true; $('logged-in').hidden = false;
   $('who').textContent = '로그인: ' + user;
@@ -89,21 +106,25 @@ async function render() {
   for (const n of v.notes) {
     let note;
     try { note = parseNote(JSON.parse(dec.decode(await open(vaultKey, n)))); } catch { note = { title: '(복호화 실패)', body: '' }; }
+    // 목록에는 제목만 보이고, 누르면 본문이 크게 열린다. 본문 아래 끝에 복사·삭제 아이콘이 있다.
     const li = document.createElement('li');
     const det = document.createElement('details'); det.className = 'note';
     const sum = document.createElement('summary'); sum.textContent = note.title;
     const body = document.createElement('div'); body.className = 'note-body'; body.textContent = note.body || '(내용 없음)';
-    const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = new Date(n.created_at).toLocaleString('ko-KR');
-    det.append(sum, body, meta);
-    const actions = document.createElement('div'); actions.className = 'vault-row';
-    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'btn btn-secondary'; copy.textContent = '내용 복사';
+    const foot = document.createElement('div'); foot.className = 'note-foot';
+    const meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = new Date(n.created_at).toLocaleString('ko-KR');
+    const copy = iconButton('복사', ICON_COPY);
     copy.onclick = () => guard(async () => {
       await navigator.clipboard.writeText(note.body);
-      copy.textContent = '복사됨'; setTimeout(() => { copy.textContent = '내용 복사'; }, 1500);
+      copy.replaceChildren(svgIcon(ICON_CHECK)); setTimeout(() => copy.replaceChildren(svgIcon(ICON_COPY)), 1500);
     });
-    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-secondary'; del.textContent = '삭제';
-    del.onclick = () => guard(async () => { await api('vault', { method: 'DELETE', query: { id: n.id } }); await render(); });
-    actions.append(copy, del); li.append(det, actions); ul.append(li);
+    const del = iconButton('삭제', ICON_TRASH);
+    del.onclick = () => guard(async () => {
+      if (!confirm('이 메모를 삭제할까요?')) return;
+      await api('vault', { method: 'DELETE', query: { id: n.id } }); await render();
+    });
+    foot.append(meta, copy, del);
+    det.append(sum, body, foot); li.append(det); ul.append(li);
   }
   if (!v.notes.length) { const li = document.createElement('li'); li.textContent = '저장된 메모가 없습니다.'; ul.append(li); }
 

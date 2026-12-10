@@ -16,31 +16,26 @@
 <p id="msg" class="vault-msg" role="status" aria-live="polite"></p>
 
 <div id="logged-out">
-  <div class="vault-row">
+  <div class="vault-field">
     <label for="user">계정</label>
     <select id="user"><option value="owner">본인 (owner)</option><option value="tester">검증용 시험 계정 (tester)</option></select>
-    <button type="button" class="btn" id="btn-login">패스키로 로그인</button>
   </div>
+  <button type="button" class="btn" id="btn-login">패스키로 로그인</button>
 </div>
 
 <div id="logged-in" hidden>
   <div class="vault-row"><span id="who"></span><button type="button" class="btn btn-secondary" id="btn-logout">로그아웃</button></div>
 
   <h3>비밀 메모</h3>
-  <div class="vault-row"><label for="note-title">제목</label><input id="note-title" type="text" maxlength="100" class="grow"></div>
-  <label for="note-body">내용</label>
-  <textarea id="note-body" maxlength="5000"></textarea>
-  <div class="vault-row">
-    <button type="button" class="btn" id="btn-add">메모 저장</button>
-  </div>
+  <div class="vault-field"><label for="note-title">제목</label><input id="note-title" type="text" maxlength="100"></div>
+  <div class="vault-field"><label for="note-body">내용</label><textarea id="note-body" maxlength="5000"></textarea></div>
+  <button type="button" class="btn" id="btn-add">메모 저장</button>
   <ul id="notes" class="vault-list"></ul>
 
   <h3>패스키</h3>
   <ul id="passkeys" class="vault-list"></ul>
-  <div class="vault-row">
-    <label for="new-name">새 패스키 이름</label><input id="new-name" type="text" maxlength="40" value="두 번째 패스키">
-    <button type="button" class="btn btn-secondary" id="btn-addkey">패스키 추가</button>
-  </div>
+  <div class="vault-field"><label for="new-name">새 패스키 이름</label><input id="new-name" type="text" maxlength="40" value="두 번째 패스키"></div>
+  <button type="button" class="btn btn-secondary" id="btn-addkey">패스키 추가</button>
 </div>
 </section>
 
